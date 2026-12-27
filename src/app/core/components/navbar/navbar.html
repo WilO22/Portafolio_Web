@@ -1,128 +1,108 @@
-<header class="fixed top-0 left-0 right-0 z-50 bg-card-bg border-b border-border-brutalist h-16 sm:h-20 grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-8">
-  <!-- Brand / Logo (Column 1) -->
-  <a routerLink="/" fragment="home" (click)="closeMenu()" 
-     class="font-mono text-sm uppercase tracking-widest text-white font-bold flex items-center gap-2 select-none group justify-self-start">
-      <span class="w-2.5 h-2.5 bg-accent-cyan smooth-interactive group-hover:scale-110"></span> 
-      WILMER.DEV
-  </a>
+<!-- Floating matte carbon pill header with scroll blur -->
+<div class="fixed top-3 sm:top-5 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+  <header
+    class="dark-band pointer-events-auto max-w-4xl mx-auto h-14 sm:h-[60px] rounded-full border px-5 sm:px-6 flex items-center justify-between gap-3 transition-all duration-300"
+    [class.bg-carbon]="!isScrolled()"
+    [class.border-carbon-line]="!isScrolled()"
+    [class.shadow-[0_8px_24px_rgba(0,0,0,0.14)]]="!isScrolled()"
+    [class.bg-carbon/55]="isScrolled()"
+    [class.backdrop-blur-md]="isScrolled()"
+    [class.backdrop-saturate-150]="isScrolled()"
+    [class.border-white/25]="isScrolled()"
+    [class.shadow-[0_12px_32px_rgba(0,0,0,0.18)]]="isScrolled()">
 
-  <!-- Desktop Navigation (Centered in Column 2) -->
-  <nav class="hidden sm:flex items-center justify-self-center gap-1 md:gap-3 lg:gap-4">
-      <a routerLink="/" fragment="home"
-         class="smooth-interactive flex items-center gap-2 px-2.5 py-1.5 font-mono text-[11px] md:text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
-         [class.text-accent-cyan]="activeSection() === 'home'"
-         [class.text-text-muted]="activeSection() !== 'home'"
-         [class.hover:text-white]="activeSection() !== 'home'">
-          <i class="fas fa-home text-[10px] shrink-0"></i>
-          <span class="whitespace-nowrap">Inicio</span>
+    <!-- Clean brand (no decorative status dot) -->
+    <a routerLink="/" fragment="home" (click)="closeMenu()"
+       class="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] font-display font-semibold text-sm sm:text-[15px] tracking-tight whitespace-nowrap shrink-0">
+      Wilmer Ogosi
+    </a>
+
+    <!-- Desktop Navigation (all pure white text; active uses subtle pill) -->
+    <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1 text-[13px] font-medium">
+      <a routerLink="/" fragment="projects"
+         class="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
+         [class.bg-white/20]="activeSection() === 'projects'"
+         [class.hover:bg-white/12]="activeSection() !== 'projects'">
+        Proyectos
       </a>
       <a routerLink="/" fragment="about"
-         class="smooth-interactive flex items-center gap-2 px-2.5 py-1.5 font-mono text-[11px] md:text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
-         [class.text-accent-cyan]="activeSection() === 'about'"
-         [class.text-text-muted]="activeSection() !== 'about'"
-         [class.hover:text-white]="activeSection() !== 'about'">
-          <i class="fas fa-user text-[10px] shrink-0"></i>
-          <span class="whitespace-nowrap">Sobre&nbsp;Mí</span>
-      </a>
-      <a routerLink="/" fragment="stack"
-         class="smooth-interactive flex items-center gap-2 px-2.5 py-1.5 font-mono text-[11px] md:text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
-         [class.text-accent-cyan]="activeSection() === 'stack'"
-         [class.text-text-muted]="activeSection() !== 'stack'"
-         [class.hover:text-white]="activeSection() !== 'stack'">
-          <i class="fas fa-layer-group text-[10px] shrink-0"></i>
-          <span class="whitespace-nowrap">Tecnologías</span>
+         class="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
+         [class.bg-white/20]="activeSection() === 'about' || activeSection() === 'stack'"
+         [class.hover:bg-white/12]="activeSection() !== 'about' && activeSection() !== 'stack'">
+        Perfil
       </a>
       <a routerLink="/" fragment="certifications"
-         class="smooth-interactive flex items-center gap-2 px-2.5 py-1.5 font-mono text-[11px] md:text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
-         [class.text-accent-cyan]="activeSection() === 'certifications'"
-         [class.text-text-muted]="activeSection() !== 'certifications'"
-         [class.hover:text-white]="activeSection() !== 'certifications'">
-          <i class="fas fa-certificate text-[10px] shrink-0"></i>
-          <span class="whitespace-nowrap">Certificaciones</span>
-      </a>
-      <a routerLink="/" fragment="projects"
-         class="smooth-interactive flex items-center gap-2 px-2.5 py-1.5 font-mono text-[11px] md:text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
-         [class.text-accent-cyan]="activeSection() === 'projects'"
-         [class.text-text-muted]="activeSection() !== 'projects'"
-         [class.hover:text-white]="activeSection() !== 'projects'">
-          <i class="fas fa-code-branch text-[10px] shrink-0"></i>
-          <span class="whitespace-nowrap">Proyectos</span>
+         class="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
+         [class.bg-white/20]="activeSection() === 'certifications'"
+         [class.hover:bg-white/12]="activeSection() !== 'certifications'">
+        Certificaciones
       </a>
       <a routerLink="/" fragment="contact"
-         class="smooth-interactive flex items-center gap-2 px-2.5 py-1.5 font-mono text-[11px] md:text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
-         [class.text-accent-cyan]="activeSection() === 'contact'"
-         [class.text-text-muted]="activeSection() !== 'contact'"
-         [class.hover:text-white]="activeSection() !== 'contact'">
-          <i class="fas fa-paper-plane text-[10px] shrink-0"></i>
-          <span class="whitespace-nowrap">Contacto</span>
+         class="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap"
+         [class.bg-white/20]="activeSection() === 'contact'"
+         [class.hover:bg-white/12]="activeSection() !== 'contact'">
+        Contacto
       </a>
-  </nav>
+    </nav>
 
-  <!-- Right Actions / Controls Container (Column 3) -->
-  <div class="justify-self-end flex items-center">
-      <!-- Desktop CV Action -->
-      <a href="/CV_WILMER_OGOSI.pdf" download
-         class="hidden sm:flex smooth-interactive px-4 py-2 border border-border-brutalist text-slate-300 hover:text-white hover:border-slate-500 font-mono text-[10px] uppercase tracking-wider bg-slate-900/40">
-          <i class="fas fa-download mr-1.5 text-accent-cyan"></i> CV
-      </a>
+    <!-- Actions -->
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="relative">
+        <button type="button"
+                (click)="toggleCvMenu()"
+                [attr.aria-expanded]="isCvMenuOpen()"
+                aria-haspopup="menu"
+                class="min-h-[38px] sm:min-h-[36px] px-3.5 sm:px-4 rounded-full bg-white text-carbon hover:bg-neutral-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap">
+          Descargar CV
+        </button>
 
-      <!-- Mobile Hamburger Button -->
-      <button (click)="toggleMenu()" 
-              [attr.aria-expanded]="isMenuOpen()" 
+        @if (isCvMenuOpen()) {
+          <div role="menu"
+               class="absolute right-0 top-12 w-56 rounded-2xl bg-carbon/95 backdrop-blur-xl border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.28)] py-1.5 z-50 text-sm">
+            <a href="CV_WILMER_OGOSI_QA_FUNCIONAL.pdf" download (click)="closeCvMenu()" role="menuitem"
+               class="flex items-center justify-between px-4 py-3 text-white hover:bg-white/10 transition-colors">
+              <span>QA Funcional</span>
+              <span class="font-mono text-[11px] text-neutral-300">PDF</span>
+            </a>
+            <a href="CV_WILMER_OGOSI_FRONTEND_ANGULAR.pdf" download (click)="closeCvMenu()" role="menuitem"
+               class="flex items-center justify-between px-4 py-3 text-white hover:bg-white/10 transition-colors">
+              <span>Frontend Angular</span>
+              <span class="font-mono text-[11px] text-neutral-300">PDF</span>
+            </a>
+          </div>
+        }
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button type="button"
+              (click)="toggleMenu()"
+              [attr.aria-expanded]="isMenuOpen()"
               aria-controls="mobile-menu"
-              aria-label="Menú de navegación"
-              class="sm:hidden w-10 h-10 border border-border-brutalist flex flex-col items-center justify-center gap-1.5 focus:outline-none bg-slate-900/40 relative">
-          <span class="w-5 h-0.5 bg-white transition-all duration-300 transform" [class.rotate-45]="isMenuOpen()" [class.translate-y-2]="isMenuOpen()"></span>
-          <span class="w-5 h-0.5 bg-white transition-all duration-300" [class.opacity-0]="isMenuOpen()"></span>
-          <span class="w-5 h-0.5 bg-white transition-all duration-300 transform" [class.-rotate-45]="isMenuOpen()" [class.-translate-y-2]="isMenuOpen()"></span>
+              class="md:hidden min-h-[40px] px-3 rounded-full border border-white/20 text-xs font-medium text-white hover:bg-white/10 transition-colors cursor-pointer">
+        {{ isMenuOpen() ? 'Cerrar' : 'Menú' }}
       </button>
-  </div>
-</header>
+    </div>
+  </header>
+</div>
 
-<!-- Mobile Navigation Drawer -->
-<nav id="mobile-menu" 
+<!-- Mobile Drawer -->
+<nav id="mobile-menu"
+     aria-label="Menú móvil"
      [class.hidden]="!isMenuOpen()"
-     class="fixed inset-0 top-16 z-40 bg-[#050505] border-b border-border-brutalist flex flex-col p-6 gap-5 sm:hidden font-mono uppercase tracking-widest overflow-y-auto">
-  <a routerLink="/" fragment="home" (click)="closeMenu()"
-     class="smooth-interactive py-3.5 border-b border-border-brutalist flex items-center justify-between text-sm"
-     [class.text-accent-cyan]="activeSection() === 'home'"
-     [class.text-slate-300]="activeSection() !== 'home'">
-      <span class="flex items-center gap-3"><i class="fas fa-home text-xs"></i> Inicio</span>
-      <span class="text-xs font-bold opacity-30">01</span>
-  </a>
-  <a routerLink="/" fragment="about" (click)="closeMenu()"
-     class="smooth-interactive py-3.5 border-b border-border-brutalist flex items-center justify-between text-sm"
-     [class.text-accent-cyan]="activeSection() === 'about'"
-     [class.text-slate-300]="activeSection() !== 'about'">
-      <span class="flex items-center gap-3"><i class="fas fa-user text-xs"></i> Sobre&nbsp;Mí</span>
-      <span class="text-xs font-bold opacity-30">02</span>
-  </a>
-  <a routerLink="/" fragment="stack" (click)="closeMenu()"
-     class="smooth-interactive py-3.5 border-b border-border-brutalist flex items-center justify-between text-sm"
-     [class.text-accent-cyan]="activeSection() === 'stack'"
-     [class.text-slate-300]="activeSection() !== 'stack'">
-      <span class="flex items-center gap-3"><i class="fas fa-layer-group text-xs"></i> Tecnologías</span>
-      <span class="text-xs font-bold opacity-30">03</span>
-  </a>
-  <a routerLink="/" fragment="certifications" (click)="closeMenu()"
-     class="smooth-interactive py-3.5 border-b border-border-brutalist flex items-center justify-between text-sm"
-     [class.text-accent-cyan]="activeSection() === 'certifications'"
-     [class.text-slate-300]="activeSection() !== 'certifications'">
-      <span class="flex items-center gap-3"><i class="fas fa-certificate text-xs"></i> Certificaciones</span>
-      <span class="text-xs font-bold opacity-30">04</span>
-  </a>
-  <a routerLink="/" fragment="projects" (click)="closeMenu()"
-     class="smooth-interactive py-3.5 border-b border-border-brutalist flex items-center justify-between text-sm"
-     [class.text-accent-cyan]="activeSection() === 'projects'"
-     [class.text-slate-300]="activeSection() !== 'projects'">
-      <span class="flex items-center gap-3"><i class="fas fa-code-branch text-xs"></i> Proyectos</span>
-      <span class="text-xs font-bold opacity-30">05</span>
-  </a>
-  <a routerLink="/" fragment="contact" (click)="closeMenu()"
-     class="smooth-interactive py-3.5 border-b border-border-brutalist flex items-center justify-between text-sm"
-     [class.text-accent-cyan]="activeSection() === 'contact'"
-     [class.text-slate-300]="activeSection() !== 'contact'">
-      <span class="flex items-center gap-3"><i class="fas fa-paper-plane text-xs"></i> Contacto</span>
-      <span class="text-xs font-bold opacity-30">06</span>
-  </a>
+     class="dark-band md:hidden fixed inset-x-4 top-[76px] z-40 rounded-2xl bg-carbon/95 backdrop-blur-xl border border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.32)] p-5 flex flex-col gap-1">
+  <a routerLink="/" fragment="projects" (click)="closeMenu()" class="min-h-[46px] flex items-center text-base font-medium text-white border-b border-white/10">Proyectos</a>
+  <a routerLink="/" fragment="about" (click)="closeMenu()" class="min-h-[46px] flex items-center text-base font-medium text-white border-b border-white/10">Perfil</a>
+  <a routerLink="/" fragment="certifications" (click)="closeMenu()" class="min-h-[46px] flex items-center text-base font-medium text-white border-b border-white/10">Certificaciones</a>
+  <a routerLink="/" fragment="contact" (click)="closeMenu()" class="min-h-[46px] flex items-center text-base font-medium text-white">Contacto</a>
+
+  <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 gap-2">
+    <a href="CV_WILMER_OGOSI_QA_FUNCIONAL.pdf" download (click)="closeMenu()"
+       class="min-h-[46px] px-4 rounded-xl bg-white text-carbon text-sm font-semibold flex items-center justify-between">
+      <span>CV QA Funcional</span><span class="font-mono text-xs text-neutral-600">PDF</span>
+    </a>
+    <a href="CV_WILMER_OGOSI_FRONTEND_ANGULAR.pdf" download (click)="closeMenu()"
+       class="min-h-[46px] px-4 rounded-xl border border-white/15 bg-carbon-elev text-white text-sm font-medium flex items-center justify-between">
+      <span>CV Frontend Angular</span><span class="font-mono text-xs text-neutral-300">PDF</span>
+    </a>
+  </div>
 </nav>
